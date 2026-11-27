@@ -1907,6 +1907,8 @@ class FreeplayState extends MusicBeatSubstate
 			}
 		}
 		super.destroy();
+		}
+		super.destroy();
 		var daSong:Null<FreeplaySongData> = currentFilteredSongs[curSelected];
 		if (daSong != null)
 		{
