@@ -280,6 +280,16 @@ class FreeplayState extends MusicBeatSubstate
 	override function create():Void
 	{
 		// ? Psych might've reloaded the mod list. Make sure we select current character's mod for the style
+				FlxG.resizeGame(1280, 720);
+		if (FlxG.stage != null && FlxG.stage.window != null) {
+			FlxG.stage.window.resize(1280, 720);
+			if (FlxG.stage.window.display != null) {
+				var b = FlxG.stage.window.display.bounds;
+				FlxG.stage.window.x = Std.int(b.x + (b.width - 1280) / 2);
+				FlxG.stage.window.y = Std.int(b.y + (b.height - 720) / 2);
+			}
+		}
+		
 		SongMenuItem.reloadGlobalItemData();
 		var saveBox = VsliceOptions.LAST_MOD;
 		if (ModsHelper.isModDirEnabled(saveBox.mod_dir))
@@ -1886,6 +1896,19 @@ class FreeplayState extends MusicBeatSubstate
 
 	public override function destroy():Void
 	{
+	override function destroy() {
+		FlxG.resizeGame(960, 720);
+		if (FlxG.stage != null && FlxG.stage.window != null) {
+			FlxG.stage.window.resize(960, 720);
+			if (FlxG.stage.window.display != null) {
+				var b = FlxG.stage.window.display.bounds;
+				FlxG.stage.window.x = Std.int(b.x + (b.width - 960) / 2);
+				FlxG.stage.window.y = Std.int(b.y + (b.height - 720) / 2);
+			}
+		}
+		super.destroy();
+	}
+
 		controls.isInSubstate = false;
 		super.destroy();
 		var daSong:Null<FreeplaySongData> = currentFilteredSongs[curSelected];
