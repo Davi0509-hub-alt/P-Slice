@@ -33,7 +33,7 @@ import lime.graphics.Image;
 class Main extends Sprite
 {
 	public static final game = {
-		width: 1280, // WINDOW width
+		width: 960, // WINDOW width
 		height: 720, // WINDOW height
 		initialState: InitState, // initial game state
 		zoom: -1.0, // game state bounds
