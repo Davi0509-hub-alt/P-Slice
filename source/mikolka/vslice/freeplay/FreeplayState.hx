@@ -1893,36 +1893,22 @@ class FreeplayState extends MusicBeatSubstate
 
 		super.beatHit();
 	}
-
 	public override function destroy():Void
 	{
 		controls.isInSubstate = false;
 		FlxG.resizeGame(960, 720);
-		if (FlxG.stage != null && FlxG.stage.window != null) {
+		if (FlxG.stage != null && FlxG.stage.window != null)
+		{
 			FlxG.stage.window.resize(960, 720);
-			if (FlxG.stage.window.display != null) {
+			if (FlxG.stage.window.display != null)
+			{
 				var b = FlxG.stage.window.display.bounds;
 				FlxG.stage.window.x = Std.int(b.x + (b.width - 960) / 2);
 				FlxG.stage.window.y = Std.int(b.y + (b.height - 720) / 2);
 			}
 		}
 		super.destroy();
-		}
-		super.destroy();
-		var daSong:Null<FreeplaySongData> = currentFilteredSongs[curSelected];
-		if (daSong != null)
-		{
-			clearDaCache(daSong.songName);
-		}
-		// remove and destroy freeplay camera
-		FlxG.cameras.remove(funnyCam);
-		super.destroy();
-	}
 
-		controls.isInSubstate = false;
-		super.destroy();
-		var daSong:Null<FreeplaySongData> = currentFilteredSongs[curSelected];
-		if (daSong != null)
 		{
 			clearDaCache(daSong.songName);
 		}
