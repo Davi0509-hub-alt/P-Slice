@@ -126,7 +126,7 @@
 
 	<!--These
 	window settings apply to all targets-->
-	<window width="1280" height="720" fps="60" background="#000000" hardware="true" vsync="false"
+	<window width="960" height="720" fps="" background="#000000" hardware="true" vsync="false" />
 		allow-high-dpi="true" />
 
 	<!--HTML5-specific-->
